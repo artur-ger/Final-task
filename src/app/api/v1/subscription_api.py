@@ -14,9 +14,11 @@ async def subscribe(
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session)
 ):
+    # Попытка парсить как UUID, если не получается - ищем по username
     try:
         target_uuid = uuid.UUID(target_user_id)
     except ValueError:
+        # Ищем пользователя по username
         from app.repositories import UserRepository
         target_user = await UserRepository.get_by_username(session, target_user_id)
         if not target_user:
@@ -37,9 +39,11 @@ async def unsubscribe(
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session)
 ):
+    # Попытка парсить как UUID, если не получается - ищем по username
     try:
         target_uuid = uuid.UUID(target_user_id)
     except ValueError:
+        # Ищем пользователя по username
         from app.repositories import UserRepository
         target_user = await UserRepository.get_by_username(session, target_user_id)
         if not target_user:
