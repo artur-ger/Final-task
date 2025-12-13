@@ -1,7 +1,6 @@
 import uuid
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query, Body
-from pydantic import BaseModel
 
 from app.services.post_service import PostService, get_post_service
 from app.api.v1.auth import get_current_user
@@ -18,7 +17,7 @@ from app.schemas.post_schema import (
     BulkAssignCategory,
 )
 
-router = APIRouter()  # Префикс добавляется в main.py
+router = APIRouter()
 
 
 @router.get("/", response_model=PostListResponse, summary="Получить посты с пагинацией и фильтрацией")
@@ -124,9 +123,6 @@ async def get_post_by_media_id(
     return post
 
 
-# Временное хранилище для media_id
-# NOTE: В production-окружении рекомендуется использовать Redis или хранить в БД
-# Для учебного проекта и тестов текущая реализация приемлема
 _media_id_cache = set()
 
 @router.post(
@@ -140,16 +136,13 @@ async def create_post(
     service: PostService = Depends(get_post_service),
     current_user = Depends(get_current_user),
 ):
-    # Проверяем дублик media_id
     if post_data.media_id in _media_id_cache:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Post with this media_id already exists",
         )
-    
-    # Добавляем в кэш
+
     _media_id_cache.add(post_data.media_id)
-    
     return await service.create_post(post_data, current_user.uuid)
 
 
@@ -185,10 +178,6 @@ async def delete_post(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Post not found"
         )
-
-
-# --- Остальные эндпоинты (поиск, категории, статистика, bulk) оставляем без изменений ---
-# Они уже корректны и не содержат ошибок
 
 
 @router.post(

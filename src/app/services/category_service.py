@@ -49,7 +49,6 @@ class CategoryService:
         return res
 
     async def update(self, id: UUID, in_data: CategoryUpdate) -> CategoryResponse:
-        # Проверяем существование категории
         existing_category = await self.get_by_id(id)
 
         if in_data.name and in_data.name != existing_category.name:

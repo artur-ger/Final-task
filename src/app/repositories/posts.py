@@ -2,8 +2,8 @@ from uuid import UUID
 from typing import List, Optional, Any
 
 from fastapi import Depends
-from sqlalchemy import select, delete, update
-from sqlalchemy import select, and_, or_, func
+from sqlalchemy import select, update
+from sqlalchemy import func
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 

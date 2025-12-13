@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from typing import Optional, Any
+from typing import Optional
 from pydantic import BaseModel, ConfigDict
 
 from app.schemas.category_schema import CategoryResponse
@@ -29,7 +29,7 @@ class PostResponse(PostBase):
     )
 
     uuid: UUID
-    user_id: UUID  # Добавлено для тестов
+    user_id: UUID
 
 
 class PostWithCategoryResponse(PostResponse):

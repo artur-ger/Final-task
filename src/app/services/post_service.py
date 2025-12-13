@@ -52,7 +52,6 @@ class PostService:
         """Создать новый пост"""
         post_dict = post_data.model_dump()
         post_dict["user_id"] = user_id
-        # Удаляем media_id из словаря, так как это не поле модели Post
         post_dict.pop("media_id", None)
         post = await self.repo.create(post_dict)
         return post
@@ -61,7 +60,6 @@ class PostService:
         self, post_id: Any, update_data: PostUpdate
     ) -> Optional[PostResponse]:
         """Обновить пост"""
-        # Удаляем None значения для частичного обновления
         update_dict = {
             k: v for k, v in update_data.model_dump().items() if v is not None
         }

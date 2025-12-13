@@ -9,7 +9,7 @@ from app.repositories import CommentRepository
 from app.api.v1.auth import get_current_user
 from app.models import User
 
-router = APIRouter()  # Префикс добавляется в main.py
+router = APIRouter()
 
 
 class CommentCreate(BaseModel):
@@ -41,7 +41,6 @@ async def create_comment(
     Создать комментарий к посту.
     Требует авторизации.
     """
-    # Проверяем, существует ли пост
     from app.repositories.posts import PostRepository
     post_repo = PostRepository(session)
     post = await post_repo.get_by_id(comment.post_id)

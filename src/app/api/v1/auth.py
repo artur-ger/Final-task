@@ -1,12 +1,10 @@
-import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from fastapi import (
     APIRouter,
     Depends,
     HTTPException,
-    status,
-    Request
+    status
 )
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
@@ -27,7 +25,7 @@ REFRESH_TOKEN_EXPIRE_SECONDS = 604800  # 7 дней
 
 # === Инициализация ===
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
-router = APIRouter(tags=["auth"])  # Префикс убран, т.к. добавляется в main.py
+router = APIRouter(tags=["auth"])
 
 
 class ChangePasswordRequest(BaseModel):
@@ -93,7 +91,7 @@ async def register(user: UserCreate, session: AsyncSession = Depends(get_session
 
 @router.post("/login", response_model=TokenResponse)
 async def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),  # ← ИСПРАВЛЕНО
+    form_data: OAuth2PasswordRequestForm = Depends(),
     session: AsyncSession = Depends(get_session)
 ):
     user = await UserRepository.get_by_username(session, form_data.username)
@@ -103,7 +101,6 @@ async def login(
             detail="Invalid credentials",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    # Создаём токены
     access_token = create_access_token(
         data={"sub": user.username},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -130,10 +127,8 @@ async def refresh(
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
 
-    # Удаляем старый refresh-токен
     await RefreshTokenRepository.delete_by_token(session, token)
 
-    # Создаём новые токены
     new_access = create_access_token(
         data={"sub": user.username},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)

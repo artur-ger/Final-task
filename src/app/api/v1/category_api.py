@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List
 import uuid as uuid_lib
 from fastapi import APIRouter, Depends, status, Query, HTTPException
 

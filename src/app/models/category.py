@@ -1,14 +1,11 @@
-import uuid
 import asyncio
 from typing import Any
 
 from sqlalchemy import Column, String, Text
 from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
 from app.models.base import Base, BaseModelMixin
-from app.configs.app import settings
 
 
 class Category(Base, BaseModelMixin):
@@ -35,10 +32,10 @@ async def create_db():
         "postgresql+asyncpg://user:password@localhost:5432/postgres"
     )
 
-    async with engine.begin() as connection:
+    async with engine.begin() as _:
         pass
-        # await connection.run_sync(Base.metadata.drop_all)
-        # await connection.run_sync(Base.metadata.create_all)
+        # await _.run_sync(Base.metadata.drop_all)
+        # await _.run_sync(Base.metadata.create_all)
 
 
 if __name__ == "__main__":

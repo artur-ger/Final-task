@@ -1,5 +1,4 @@
-import uuid
-from typing import Any, Optional
+from typing import Any
 from sqlalchemy import Column, Text, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship

@@ -11,14 +11,15 @@ RUN pip install poetry
 
 RUN poetry config virtualenvs.create false
 
+# Копируем entrypoint скрипт в корень контейнера
+COPY src/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    sed -i 's/\r$//' /entrypoint.sh 2>/dev/null || sed -i '' 's/\r$//' /entrypoint.sh 2>/dev/null || true
+
 COPY . .
 
 RUN poetry install --no-root
 
 ENV PYTHONPATH=/app/src
-
-# Копируем и делаем исполняемым entrypoint скрипт
-COPY src/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
